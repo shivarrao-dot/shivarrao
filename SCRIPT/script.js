@@ -64,13 +64,13 @@ if (categorySections && Array.isArray(cfg.categories)) {
           const derivedName = formatVideoTitle(v.title, v.url, cat.title);
           return `
           <article class="cat-pure-video-card" onclick="openCategoryCardModal(this)" data-vid-url="${escapeAttr(v.url)}" data-vid-poster="${escapeAttr(v.poster || cat.cover || '')}" data-vid-title="${escapeAttr(derivedName)}" data-vid-tag="${escapeAttr(cat.title)}">
-            <video muted playsinline preload="auto" poster="${escapeAttr(v.poster || cat.cover || '')}">
+            <video muted playsinline preload="metadata" ${v.poster || cat.cover ? `poster="${escapeAttr(v.poster || cat.cover || '')}"` : ''} onerror="this.closest('.cat-pure-video-card').classList.add('video-not-uploaded')">
               <source src="${escapeAttr(v.url)}#t=0.5" type="video/mp4" onerror="this.closest('.cat-pure-video-card').classList.add('video-not-uploaded')">
             </video>
-            <button type="button" class="center-play-btn" aria-label="Play ${escapeAttr(derivedName)}"><svg class="play-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8v12.4c0 .6.65.98 1.18.67l10.2-6.2a.78.78 0 0 0 0-1.34l-10.2-6.2A.78.78 0 0 0 8 5.8Z" fill="currentColor"/></svg></button>
+            <button type="button" class="center-play-btn" onclick="event.stopPropagation(); openCategoryCardModal(this.closest('.cat-pure-video-card'))" aria-label="Play ${escapeAttr(derivedName)}"><svg class="play-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8v12.4c0 .6.65.98 1.18.67l10.2-6.2a.78.78 0 0 0 0-1.34l-10.2-6.2A.78.78 0 0 0 8 5.8Z" fill="currentColor"/></svg></button>
             <div class="video-upload-placeholder">
               <span class="preview-note">♫</span>
-              <small>Upload MP4: ${escapeHtml(v.url)}</small>
+              <small>Check MP4: ${escapeHtml(v.url)}</small>
             </div>
             <div class="cat-visible-label">
               <span>${escapeHtml(cat.title)}</span>
@@ -124,7 +124,47 @@ function openVideoPreview(title, tag, mp4Url, posterUrl, externalUrl) {
   setText('vidModalTitle', title || 'Live Performance');
   const stage = document.getElementById('vidModalStage');
   if (mp4Url) {
-    stage.innerHTML = `<video controls autoplay preload="metadata" poster="${escapeAttr(posterUrl || '')}"><source src="${escapeAttr(mp4Url)}" type="video/mp4"></video>`;
+    stage.innerHTML = `
+      <div class="vid-modal-player-wrap">
+        <div class="vid-loading-pill" id="vidLoadingPill">Loading video...</div>
+        <video id="modalActiveVideo" controls autoplay playsinline preload="metadata" ${posterUrl ? `poster="${escapeAttr(posterUrl)}"` : ''}>
+          <source src="${escapeAttr(mp4Url)}" type="video/mp4">
+        </video>
+        <div class="vid-modal-actions-bar">
+          <a class="vid-direct-open-link" href="${escapeAttr(mp4Url)}" target="_blank" rel="noopener">SMOOTH FULLSCREEN / DIRECT LINK ↗</a>
+        </div>
+        <div class="vid-modal-fallback" id="vidModalFallback" style="display:none;">
+          <p>Video could not play inline (check file path or convert to H.264 MP4).</p>
+          <a class="button button-primary" href="${escapeAttr(mp4Url)}" target="_blank" rel="noopener">OPEN VIDEO FILE DIRECTLY ↗</a>
+        </div>
+      </div>
+    `;
+    const mv = document.getElementById('modalActiveVideo');
+    const fb = document.getElementById('vidModalFallback');
+    const lp = document.getElementById('vidLoadingPill');
+    if (mv) {
+      const hideLoader = () => { if (lp) lp.style.display = 'none'; };
+      const showLoader = (txt) => { if (lp) { lp.textContent = txt || 'Buffering...'; lp.style.display = 'block'; } };
+      mv.addEventListener('loadeddata', hideLoader);
+      mv.addEventListener('canplay', hideLoader);
+      mv.addEventListener('playing', hideLoader);
+      mv.addEventListener('waiting', () => showLoader('Buffering on mobile...'));
+      mv.addEventListener('error', () => {
+        hideLoader();
+        if (fb) fb.style.display = 'flex';
+      }, true);
+      const srcEl = mv.querySelector('source');
+      if (srcEl) {
+        srcEl.addEventListener('error', () => {
+          hideLoader();
+          if (fb) fb.style.display = 'flex';
+        });
+      }
+      const playPromise = mv.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+    }
   } else if (externalUrl) {
     stage.innerHTML = `<div class="vid-ext-preview"><p>Open this performance directly on Instagram:</p><a class="button button-primary" href="${escapeAttr(externalUrl)}" target="_blank" rel="noopener">WATCH ON INSTAGRAM ↗</a></div>`;
   }
@@ -159,7 +199,7 @@ document.addEventListener('click', e => {
 
 
 function openCategoryCardModal(card) {
-  if (!card || card.classList.contains('video-not-uploaded')) return;
+  if (!card) return;
   openVideoPreview(
     card.dataset.vidTitle || 'Live Performance',
     card.dataset.vidTag || 'PERFORMANCE PREVIEW',
@@ -270,7 +310,7 @@ function escapeAttr(value) { return escapeHtml(value); }
 
 function formatVideoTitle(customTitle, url, fallbackCat) {
   const cleanCustom = String(customTitle || '').trim();
-  const isGenericPlaceholder = /^(private event video|cafe crowd video|bhajan video|college event video|guitar unplugged video|live stage video)\s*\d*$/i.test(cleanCustom);
+  const isGenericPlaceholder = /^(private event video|cafe crowd video|bhajan video|college event video|guitar unplugged video|live stage video|customer review)\s*\d*$/i.test(cleanCustom);
   if (cleanCustom && !isGenericPlaceholder) return cleanCustom;
   const rawFile = String(url || '').split('/').pop().split('?')[0].replace(/\.[^.]+$/, '');
   const isGenericFile = /^(video|vid|clip|reel)[-_ ]?\d+$/i.test(rawFile);
@@ -306,3 +346,155 @@ function openGalleryPhotoPreview(title, imgUrl) {
   vidModal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
 }
+
+
+// Customer 5-Star Rating & Review System (Rating first -> Unlocks Review form)
+(function initCustomerReviews() {
+  const revCfg = cfg.customerReviews || {};
+  if (revCfg.heading) {
+    const hEl = document.getElementById('reviewsHeading');
+    if (hEl) hEl.innerHTML = 'Client <span>Ratings &amp; Reviews.</span>';
+  }
+  if (revCfg.subtitle) setText('reviewsSubtitle', revCfg.subtitle);
+
+  const STORAGE_KEY = 'shiva_rrao_client_reviews_v1';
+  const defaultReviews = Array.isArray(revCfg.initialReviews) ? revCfg.initialReviews : [];
+
+  function loadReviews() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (Array.isArray(saved) && saved.length) {
+        return [...saved, ...defaultReviews];
+      }
+    } catch (e) {}
+    return [...defaultReviews];
+  }
+
+  function saveUserReview(item) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const arr = Array.isArray(saved) ? saved : [];
+      arr.unshift(item);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+    } catch (e) {}
+  }
+
+  const listEl = document.getElementById('reviewsList');
+  const avgEl = document.getElementById('avgRatingValue');
+  const countEl = document.getElementById('totalReviewsCount');
+
+  function renderReviews() {
+    const items = loadReviews();
+    if (avgEl && items.length) {
+      const avg = items.reduce((s, r) => s + (Number(r.rating) || 5), 0) / items.length;
+      avgEl.textContent = avg.toFixed(1);
+    }
+    if (countEl) {
+      countEl.textContent = `${items.length} Verified Client Review${items.length === 1 ? '' : 's'}`;
+    }
+    if (!listEl) return;
+    listEl.innerHTML = items.map(r => {
+      const starsCount = Math.max(1, Math.min(5, Number(r.rating) || 5));
+      const starsStr = '★'.repeat(starsCount) + '☆'.repeat(5 - starsCount);
+      return `
+        <article class="review-item-card">
+          <div class="review-item-top">
+            <div>
+              <h4>${escapeHtml(r.name || 'Happy Client')}</h4>
+              ${r.eventType ? `<small>${escapeHtml(r.eventType)}</small>` : ''}
+            </div>
+            <span class="review-stars-badge" aria-label="${starsCount} out of 5 stars">${starsStr}</span>
+          </div>
+          <p>${escapeHtml(r.comment || '')}</p>
+        </article>
+      `;
+    }).join('');
+  }
+
+  renderReviews();
+
+  const starPicker = document.getElementById('starPicker');
+  const starBtns = starPicker ? Array.from(starPicker.querySelectorAll('.star-btn')) : [];
+  const statusText = document.getElementById('starStatusText');
+  const fieldsWrap = document.getElementById('reviewFieldsWrap');
+  const lockBanner = document.getElementById('reviewLockBanner');
+  const nameInput = document.getElementById('revName');
+  const eventInput = document.getElementById('revEvent');
+  const commentInput = document.getElementById('revComment');
+  const submitBtn = document.getElementById('revSubmitBtn');
+  const reviewForm = document.getElementById('customerReviewForm');
+
+  let selectedRating = 0;
+  const ratingLabels = {
+    1: '1 ★ — Poor',
+    2: '2 ★★ — Fair',
+    3: '3 ★★★ — Good',
+    4: '4 ★★★★ — Very Good',
+    5: '5 ★★★★★ — Excellent!'
+  };
+
+  function paintStars(count) {
+    starBtns.forEach(btn => {
+      const val = Number(btn.dataset.star);
+      btn.classList.toggle('active', val <= count);
+    });
+  }
+
+  function unlockReviewFields(rating) {
+    selectedRating = rating;
+    paintStars(rating);
+    if (statusText) {
+      statusText.textContent = `Selected: ${ratingLabels[rating] || rating + ' Stars'} — Now write your review below!`;
+      statusText.classList.add('unlocked');
+    }
+    if (fieldsWrap) fieldsWrap.classList.remove('is-locked');
+    if (lockBanner) lockBanner.style.display = 'none';
+    [nameInput, eventInput, commentInput, submitBtn].forEach(el => {
+      if (el) el.disabled = false;
+    });
+    if (nameInput) nameInput.focus();
+  }
+
+  starBtns.forEach(btn => {
+    btn.addEventListener('mouseenter', () => paintStars(Number(btn.dataset.star)));
+    btn.addEventListener('mouseleave', () => paintStars(selectedRating));
+    btn.addEventListener('click', () => unlockReviewFields(Number(btn.dataset.star)));
+  });
+
+  if (reviewForm) {
+    reviewForm.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!selectedRating) {
+        if (statusText) statusText.textContent = '⚠ Please select 1 to 5 stars first!';
+        return;
+      }
+      const clientName = (nameInput?.value || '').trim();
+      const eventName = (eventInput?.value || '').trim();
+      const commentTxt = (commentInput?.value || '').trim();
+      if (!clientName || !commentTxt) return;
+
+      const newEntry = {
+        name: clientName,
+        eventType: eventName || 'Live Event',
+        rating: selectedRating,
+        comment: commentTxt,
+        date: new Date().toISOString().slice(0, 10)
+      };
+      saveUserReview(newEntry);
+      renderReviews();
+
+      reviewForm.reset();
+      selectedRating = 0;
+      paintStars(0);
+      if (fieldsWrap) fieldsWrap.classList.add('is-locked');
+      if (lockBanner) lockBanner.style.display = 'flex';
+      [nameInput, eventInput, commentInput, submitBtn].forEach(el => {
+        if (el) el.disabled = true;
+      });
+      if (statusText) {
+        statusText.classList.remove('unlocked');
+        statusText.textContent = '✅ Thank you! Your rating & review has been added. Select stars again to add another.';
+      }
+    });
+  }
+})();
