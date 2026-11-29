@@ -53,7 +53,6 @@ const SITE_CONFIG = {
       title: 'PRIVATE EVENTS',
       subtitle: 'PERSONAL CELEBRATIONS',
       description: 'Make birthdays, anniversaries, weddings and special gatherings unforgettable with live music.',
-      cover: 'ASSETS/PHOTOS/PRIVATE_EVENTS/cover.jpg',
       videos: [
         // Add unlimited videos for PRIVATE EVENTS here:
         { title: 'Private Event Video 1', url: 'ASSETS/VIDEOS/PRIVATE_EVENTS/PRIVATE.mp4' },
@@ -65,7 +64,6 @@ const SITE_CONFIG = {
       title: 'CAFES & CROWD SHOWS',
       subtitle: 'LIVE • CONNECT • SING ALONG',
       description: 'Acoustic evenings, cafe sessions and interactive performances that bring the crowd together.',
-      cover: 'ASSETS/PHOTOS/CAFES_CROWD_SHOWS/cover.jpg',
       videos: [
         // Add unlimited videos for CAFES & CROWD SHOWS here:
         { title: 'Cafe Crowd Video 1', url: 'ASSETS/VIDEOS/CAFES_CROWD_SHOWS/CAFE LIVE 1.mp4' },
@@ -78,10 +76,8 @@ const SITE_CONFIG = {
       title: 'BHAJAN & DEVOTIONAL',
       subtitle: 'SOULFUL DEVOTIONAL MUSIC',
       description: 'Devotional songs, bhajans and spiritual musical moments for satsang and religious occasions.',
-      cover: 'ASSETS/PHOTOS/BHAJAN_DEVOTIONAL/cover.jpg',
       videos: [
         // Add unlimited videos for BHAJAN & DEVOTIONAL here:
-        { title: 'Bhajan Video 1', url: 'ASSETS/VIDEOS/BHAJAN_DEVOTIONAL/video-01.mp4' }
       ]
     },
     {
@@ -89,10 +85,8 @@ const SITE_CONFIG = {
       title: 'COLLEGE EVENTS',
       subtitle: 'CAMPUS • ENERGY • MUSIC',
       description: 'High-energy Bollywood and interactive live singing for college festivals and youth events.',
-      cover: 'ASSETS/PHOTOS/COLLEGE_EVENTS/cover.jpg',
       videos: [
         // Add unlimited videos for COLLEGE EVENTS here:
-        { title: 'College Event Video 1', url: 'ASSETS/VIDEOS/COLLEGE_EVENTS/video-01.mp4' }
       ]
     },
     {
@@ -100,7 +94,6 @@ const SITE_CONFIG = {
       title: 'GUITAR UNPLUGGED',
       subtitle: 'STRIPPED BACK • FULL OF FEELING',
       description: 'Intimate acoustic guitar performances with romantic, retro and contemporary Bollywood favourites.',
-      cover: 'ASSETS/PHOTOS/GUITAR_UNPLUGGED/cover.jpg',
       videos: [
         // Add unlimited videos for GUITAR UNPLUGGED here:
         { title: 'Guitar Unplugged Video 1', url: 'ASSETS/VIDEOS/GUITAR_UNPLUGGED/GET TOGETHER LIVE.mp4' },
@@ -113,7 +106,6 @@ const SITE_CONFIG = {
       title: 'LIVE STAGE SHOWS',
       subtitle: 'BIG STAGE • BIG MOMENTS',
       description: 'Professional stage performances for corporate events, festivals, weddings and large audiences.',
-      cover: 'ASSETS/PHOTOS/LIVE_STAGE_SHOWS/cover.jpg',
       videos: [
         // Add unlimited videos for LIVE STAGE SHOWS here:
         { title: 'Live Stage Video 1', url: 'ASSETS/VIDEOS/LIVE_STAGE_SHOWS/PRE- DIWALI.mp4' },
@@ -126,10 +118,8 @@ const SITE_CONFIG = {
       title: 'CUSTOMER REVIEW VIDEOS',
       subtitle: 'CLIENT LOVE • REAL FEEDBACK',
       description: 'Hear directly from happy clients, families and event organizers about their live music experience.',
-      cover: 'ASSETS/PHOTOS/CUSTOMER_REVIEWS/cover.jpg',
       videos: [
         // Add unlimited Customer Review videos here:
-        { title: 'Customer Review 1', url: 'ASSETS/VIDEOS/CUSTOMER_REVIEWS/review-01.mp4' }
       ]
     }
   ],
@@ -181,7 +171,6 @@ const SITE_CONFIG = {
       title: 'Romantic Live Performance',
       category: 'LIVE SHOW',
       url: 'https://www.instagram.com/reel/DfZJLSdIMq-/',
-      cover: 'ASSETS/PHOTOS/REELS/reel-01.jpg',
       embed: 'https://www.instagram.com/reel/DfZJLSdIMq-/embed/',
       preview: true
     },
@@ -189,7 +178,6 @@ const SITE_CONFIG = {
       title: 'Acoustic / Unplugged Session',
       category: 'GUITAR UNPLUGGED',
       url: 'https://www.instagram.com/reel/DfRLhw2NduC/',
-      cover: 'ASSETS/PHOTOS/REELS/reel-02.jpg',
       embed: 'https://www.instagram.com/reel/DfRLhw2NduC/embed/',
       preview: true
     },
@@ -197,7 +185,6 @@ const SITE_CONFIG = {
       title: 'More Performances',
       category: 'INSTAGRAM',
       url: 'https://www.instagram.com/singersshiva/',
-      cover: 'ASSETS/PHOTOS/REELS/reel-03.jpg',
       preview: false
     }
   ],
