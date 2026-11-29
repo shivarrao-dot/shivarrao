@@ -120,6 +120,17 @@ const SITE_CONFIG = {
         { title: 'Live Stage Video 1', url: 'ASSETS/VIDEOS/LIVE_STAGE_SHOWS/PRE DIWALI.mp4' },
         { title: 'Live Stage Video 1', url: 'ASSETS/VIDEOS/LIVE_STAGE_SHOWS/PRE DIWALI LIVE.mp4' }
       ]
+    },
+    {
+      id: 'customer-reviews',
+      title: 'CLIENT REVIEWS',
+      subtitle: 'CLIENT LOVE • REAL FEEDBACK',
+      description: 'Hear directly from happy clients, families and event organizers about their live music experience.',
+      cover: 'ASSETS/PHOTOS/CUSTOMER_REVIEWS/cover.jpg',
+      videos: [
+        // Add unlimited Customer Review videos here:
+        { title: 'Customer Review 1', url: 'ASSETS/VIDEOS/CUSTOMER_REVIEWS/review-01.mp4' }
+      ]
     }
   ],
 
@@ -198,6 +209,28 @@ const SITE_CONFIG = {
     'Anniversary Celebrations', 'Family Functions', 'Garba Events',
     'School & College Functions', 'Orchestra & Special Events', 'Baby Shower', 'Dayro'
   ],
+
+  // CUSTOMER 5-STAR RATING & REVIEWS SECTION
+  customerReviews: {
+    heading: 'Client Ratings & Reviews',
+    subtitle: 'Select a star rating first (1 to 5 stars), then share your experience.',
+    initialReviews: [
+      {
+        name: 'Rahul Patel',
+        eventType: 'Wedding Reception · Surat',
+        rating: 5,
+        comment: 'Unforgettable live singing and acoustic vibe! Everyone at our reception loved SHIVA RRAO.',
+        date: '2026-10-18'
+      },
+      {
+        name: 'Sneha Desai',
+        eventType: 'Private Birthday Party',
+        rating: 5,
+        comment: 'Amazing energy, soulful voice and smooth event management from start to finish.',
+        date: '2026-11-05'
+      }
+    ]
+  },
 
   // FOOTER DETAILS
   footer: {
