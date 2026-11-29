@@ -123,7 +123,7 @@ const SITE_CONFIG = {
     },
     {
       id: 'customer-reviews',
-      title: 'CLIENT REVIEWS',
+      title: 'CUSTOMER REVIEW VIDEOS',
       subtitle: 'CLIENT LOVE • REAL FEEDBACK',
       description: 'Hear directly from happy clients, families and event organizers about their live music experience.',
       cover: 'ASSETS/PHOTOS/CUSTOMER_REVIEWS/cover.jpg',

@@ -2473,3 +2473,54 @@
     padding: 12px !important;
   }
 }
+
+/* Ensure desktop & mobile both render #reviewsList cleanly */
+#reviews .reviews-list-col {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#reviews .reviews-cards-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  align-items: start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#reviews .review-item-card {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 1120px) {
+  #reviews .reviews-layout {
+    grid-template-columns: 1fr !important;
+  }
+  #reviews .reviews-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  #reviews .reviews-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+
+@media (max-width: 460px) {
+  #reviews .reviews-cards-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
