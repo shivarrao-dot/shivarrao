@@ -77,7 +77,8 @@ const SITE_CONFIG = {
       subtitle: 'SOULFUL DEVOTIONAL MUSIC',
       description: 'Devotional songs, bhajans and spiritual musical moments for satsang and religious occasions.',
       videos: [
-        // Add unlimited videos for BHAJAN & DEVOTIONAL here:
+        { title: 'Bhajan Video 1', url: 'ASSETS/VIDEOS/BHAJAN_DEVOTIONAL/bhajan-01.mp4', placeholder: true },
+        { title: 'Bhajan Video 2', url: 'ASSETS/VIDEOS/BHAJAN_DEVOTIONAL/bhajan-02.mp4', placeholder: true }
       ]
     },
     {
@@ -86,7 +87,8 @@ const SITE_CONFIG = {
       subtitle: 'CAMPUS • ENERGY • MUSIC',
       description: 'High-energy Bollywood and interactive live singing for college festivals and youth events.',
       videos: [
-        // Add unlimited videos for COLLEGE EVENTS here:
+        { title: 'College Event Video 1', url: 'ASSETS/VIDEOS/COLLEGE_EVENTS/college-01.mp4', placeholder: true },
+        { title: 'College Event Video 2', url: 'ASSETS/VIDEOS/COLLEGE_EVENTS/college-02.mp4', placeholder: true }
       ]
     },
     {
@@ -119,7 +121,8 @@ const SITE_CONFIG = {
       subtitle: 'CLIENT LOVE • REAL FEEDBACK',
       description: 'Hear directly from happy clients, families and event organizers about their live music experience.',
       videos: [
-        // Add unlimited Customer Review videos here:
+        { title: 'Customer Review 1', url: 'ASSETS/VIDEOS/CUSTOMER_REVIEWS/review-01.mp4', placeholder: true },
+        { title: 'Customer Review 2', url: 'ASSETS/VIDEOS/CUSTOMER_REVIEWS/review-02.mp4', placeholder: true }
       ]
     }
   ],
@@ -161,32 +164,6 @@ const SITE_CONFIG = {
     ['◉', 'Orchestra & Special Events', 'Live musical entertainment.'],
     ['☼', 'Baby Shower', 'A soulful touch for a special occasion.'],
     ['♧', 'Dayro', 'Gujarati folk and cultural entertainment.']
-  ],
-
-  // INSTAGRAM REELS & CLIPS — ADD UNLIMITED REELS HERE (EACH WITH ITS OWN COVER / THUMBNAIL)
-  // Tip: Put your reel cover image in ASSETS/PHOTOS/REELS/ (e.g. reel-01.jpg) OR paste an image URL in `cover`!
-  // Instagram's /embed/ iframe often blocks external/local loading or shows blank, so using `cover` guarantees a crisp visible cover/thumbnail!
-  videos: [
-    {
-      title: 'Romantic Live Performance',
-      category: 'LIVE SHOW',
-      url: 'https://www.instagram.com/reel/DfZJLSdIMq-/',
-      embed: 'https://www.instagram.com/reel/DfZJLSdIMq-/embed/',
-      preview: true
-    },
-    {
-      title: 'Acoustic / Unplugged Session',
-      category: 'GUITAR UNPLUGGED',
-      url: 'https://www.instagram.com/reel/DfRLhw2NduC/',
-      embed: 'https://www.instagram.com/reel/DfRLhw2NduC/embed/',
-      preview: true
-    },
-    {
-      title: 'More Performances',
-      category: 'INSTAGRAM',
-      url: 'https://www.instagram.com/singersshiva/',
-      preview: false
-    }
   ],
 
   // BOOKING FORM EVENT OPTIONS

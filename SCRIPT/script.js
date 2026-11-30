@@ -62,15 +62,16 @@ if (categorySections && Array.isArray(cfg.categories)) {
     const videosHtml = catVideos.length
       ? catVideos.map((v, vIdx) => {
           const derivedName = formatVideoTitle(v.title, v.url, cat.title);
+          const isPlaceholder = Boolean(v.placeholder);
           return `
-          <article class="cat-pure-video-card" onclick="openCategoryCardModal(this)" data-vid-url="${escapeAttr(v.url)}" data-vid-poster="${escapeAttr(v.poster || cat.cover || '')}" data-vid-title="${escapeAttr(derivedName)}" data-vid-tag="${escapeAttr(cat.title)}">
-            <video muted playsinline preload="metadata" ${v.poster || cat.cover ? `poster="${escapeAttr(v.poster || cat.cover || '')}"` : ''} onerror="this.closest('.cat-pure-video-card').classList.add('video-not-uploaded')">
+          <article class="cat-pure-video-card ${isPlaceholder ? 'video-not-uploaded' : ''}" onclick="openCategoryCardModal(this)" data-vid-url="${escapeAttr(v.url)}" data-vid-poster="${escapeAttr(v.poster || cat.cover || '')}" data-vid-title="${escapeAttr(derivedName)}" data-vid-tag="${escapeAttr(cat.title)}">
+            ${isPlaceholder ? '' : `<video muted playsinline preload="metadata" ${v.poster || cat.cover ? `poster="${escapeAttr(v.poster || cat.cover || '')}"` : ''} onerror="this.closest('.cat-pure-video-card').classList.add('video-not-uploaded')">
               <source src="${escapeAttr(v.url)}#t=0.5" type="video/mp4" onerror="this.closest('.cat-pure-video-card').classList.add('video-not-uploaded')">
-            </video>
+            </video>`}
             <button type="button" class="center-play-btn" onclick="event.stopPropagation(); openCategoryCardModal(this.closest('.cat-pure-video-card'))" aria-label="Play ${escapeAttr(derivedName)}"><svg class="play-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8v12.4c0 .6.65.98 1.18.67l10.2-6.2a.78.78 0 0 0 0-1.34l-10.2-6.2A.78.78 0 0 0 8 5.8Z" fill="currentColor"/></svg></button>
             <div class="video-upload-placeholder">
               <span class="preview-note">♫</span>
-              <small>Check MP4: ${escapeHtml(v.url)}</small>
+              <small>${isPlaceholder ? 'Upload MP4: ' + escapeHtml(v.url) : 'Check MP4: ' + escapeHtml(v.url)}</small>
             </div>
             <div class="cat-visible-label">
               <span>${escapeHtml(cat.title)}</span>
@@ -412,6 +413,8 @@ function openGalleryPhotoPreview(title, imgUrl) {
   }
 
   renderReviews();
+  document.addEventListener('DOMContentLoaded', renderReviews);
+  window.addEventListener('load', renderReviews);
 
   const starPicker = document.getElementById('starPicker');
   const starBtns = starPicker ? Array.from(starPicker.querySelectorAll('.star-btn')) : [];
