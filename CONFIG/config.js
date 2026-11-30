@@ -116,8 +116,8 @@ const SITE_CONFIG = {
       ]
     },
     {
-      id: 'customer-reviews',
-      title: 'CUSTOMER REVIEW VIDEOS',
+      id: 'client-reviews',
+      title: 'CLIENT REVIEW VIDEOS',
       subtitle: 'CLIENT LOVE • REAL FEEDBACK',
       description: 'Hear directly from happy clients, families and event organizers about their live music experience.',
       videos: [
