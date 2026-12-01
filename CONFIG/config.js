@@ -13,7 +13,7 @@ const SITE_CONFIG = {
   // ARTIST DETAILS
   artist: {
     location: 'Surat, Gujarat, India',
-    availability: 'Live Stage Artist • Gujarat & Pan-India',
+    availability: 'Live Stage Artist • GUJARAT & PAN INDIA',
     heroTitle: 'SHIVA',
     heroTitleAccent: 'RRAO',
     heroLead: 'Live music that turns your moments into memories, PERFORMANCE STYLE',
@@ -24,7 +24,7 @@ const SITE_CONFIG = {
     specialties: ['Bollywood & Romantic', 'Acoustic Guitar Unplugged', 'Audience Engagement', 'Live Stage Experience'],
     showCount: '500+',
     showCountLabel: 'LIVE SHOWS',
-    reach: 'All India',
+    reach: 'Gujarat & PAN India',
     reachLabel: 'INDIA & WORLDWIDE',
     showFormats: 'Booking Events',
     showFormatsLabel: 'SOLO / 2 PIECE / 3 PIECE / BAND',
