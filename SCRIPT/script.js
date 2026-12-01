@@ -86,7 +86,7 @@ if (categorySections && Array.isArray(cfg.categories)) {
       <section class="section cat-standalone-section" id="cat-${escapeAttr(cat.id)}">
         <div class="section-head">
           <div>
-            <div class="section-tag">02.${num} / ${escapeHtml(cat.subtitle || 'PERFORMANCE CATEGORY')}</div>
+            <div class="section-tag">${escapeHtml(cat.subtitle || 'PERFORMANCE CATEGORY')}</div>
             <h2>${escapeHtml(cat.title)}</h2>
           </div>
           <p>${escapeHtml(cat.description || '')}</p>
