@@ -2679,3 +2679,58 @@ h1.hero-single-line-name {
     letter-spacing: 1.5px !important;
   }
 }
+
+
+/* Mobile & Desktop Parity + Auto Cache Refresh Fixes */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    padding: 0 4vw !important;
+  }
+  .hero {
+    padding: 42px 5vw 54px !important;
+    grid-template-columns: 1fr !important;
+  }
+  .hero-copy {
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  .hero-copy .eyebrow.hero-eyebrow-prominent {
+    font-size: 11px !important;
+    letter-spacing: 1px !important;
+    padding: 7px 12px !important;
+    max-width: 100% !important;
+  }
+  h1.hero-single-line-name {
+    white-space: nowrap !important;
+    font-size: clamp(28px, 8.8vw, 46px) !important;
+    letter-spacing: 1.5px !important;
+    margin: 14px 0 12px !important;
+  }
+  .hero-categories-line {
+    font-size: 9.5px !important;
+    letter-spacing: 0.9px !important;
+    line-height: 1.65 !important;
+    padding: 9px 11px !important;
+    word-break: break-word !important;
+  }
+  .hero-visual {
+    max-width: 100% !important;
+    margin-top: 28px !important;
+  }
+  .floating-note {
+    left: 6px !important;
+    bottom: 18px !important;
+    padding: 10px 13px !important;
+  }
+  .hero-card-below-text {
+    white-space: normal !important;
+    font-size: 11px !important;
+    letter-spacing: 1.5px !important;
+    line-height: 1.4 !important;
+  }
+}

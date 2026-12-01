@@ -7,9 +7,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#080b17">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(function(regs) {
+    for (var i = 0; i < regs.length; i++) { regs[i].unregister(); }
+  });
+}
+if ('caches' in window) {
+  caches.keys().then(function(names) {
+    for (var i = 0; i < names.length; i++) { caches.delete(names[i]); }
+  });
+}
+</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080b17'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%2338bdf8' font-family='sans-serif' font-weight='800' font-size='28'%3ESR%3C/text%3E%3C/svg%3E">
 <link href="https://db.onlinewebfonts.com/c/00b778b021c866d67c1d51230696dd28?family=Deserta" rel="stylesheet">
-<link rel="stylesheet" href="STYLE/style.css">
+<link rel="stylesheet" href="STYLE/style.css?v=5">
 </head>
 <body>
 <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -69,5 +84,5 @@
 </section>
 <section class="contact section" id="contact"><div class="contact-panel"><div class="contact-copy"><div class="section-tag">07 / LET'S MAKE IT HAPPEN</div><h2>Your event.<br><span>My music.</span></h2><p>Tell me a little about your celebration and let's make a set that fits your moment.</p><a class="button button-primary" id="directWhatsApp" href="#">WhatsApp booking <span>↗</span></a><div class="socials" id="socials"></div></div><form id="bookingForm"><label>Your name<input name="name" placeholder="Name" required></label><label>Event date<input name="date" type="date"></label><label>Event location<input name="location" placeholder="City / venue"></label><label>Event type<select name="type"><option value="">Choose event type</option></select></label><label>Guests & budget<input name="details" placeholder="Approx. guests / budget"></label><label>Contact number<input name="phone" placeholder="Your number" required></label><button class="button button-primary submit" type="submit">Send booking enquiry ↗</button></form></div></section>
 </main><footer><a class="brand brand-footer" href="#home"><span class="brand-mark"><span id="footerBrandLogo">SR</span><i></i></span><span class="brand-name"><b data-config="name">SHIVA RRAO</b><span class="brand-role" data-config="role">LIVE SINGER</span><small data-config="tagline">MY VOICE MY IDENTITY</small></span></a><div class="footer-tagline-wrap"><div class="footer-music-badge" aria-hidden="true"><svg viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fmGrad" x1="0" y1="0" x2="64" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="45%" stop-color="#818cf8"/><stop offset="80%" stop-color="#f472b6"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient></defs><rect x="1" y="1" width="62" height="38" rx="19" fill="url(#fmGrad)" fill-opacity="0.16" stroke="url(#fmGrad)" stroke-width="1.5"/><path d="M13 24V18M18 28V12M23 23V17M39 25V15M44 28V12M49 23V18" stroke="url(#fmGrad)" stroke-width="2.2" stroke-linecap="round"/><path d="M29 25.5V13.5L35 12V23.5" stroke="url(#fmGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27.2" cy="25.5" r="2.5" fill="url(#fmGrad)"/><circle cx="33.2" cy="23.5" r="2.5" fill="url(#fmGrad)"/></svg></div><p id="footerLine">LIVE MUSIC · BEAUTIFUL MEMORIES · LET'S MAKE YOUR EVENTS MEMORABLE.</p></div><small>© <span id="year"></span> <span id="footerArtistName">SHIVA RRAO</span> · ALL RIGHTS RESERVED.</small></footer>
-<script src="CONFIG/config.js"></script><script src="SCRIPT/script.js"></script>
+<script src="CONFIG/config.js?v=5"></script><script src="SCRIPT/script.js?v=5"></script>
 </body></html>
