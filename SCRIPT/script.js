@@ -501,3 +501,46 @@ function openGalleryPhotoPreview(title, imgUrl) {
     });
   }
 })();
+
+
+// Interactive Mouse-Tracking Border Shine across all cards
+(function initCardCursorShine() {
+  const CARD_SELECTOR = [
+    '.cat-pure-video-card',
+    '.gallery-pure-photo-card',
+    '.service-card',
+    '.world-card',
+    '.review-item-card',
+    '.review-form-card',
+    '.bio-glass-card',
+    '.stat-pill',
+    '.photo-frame',
+    '.floating-note',
+    '.contact-panel',
+    '.chips span',
+    '.cat-jump-pill'
+  ].join(', ');
+
+  function updateCardPointer(card, clientX, clientY) {
+    const rect = card.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    card.style.setProperty('--mx', x + 'px');
+    card.style.setProperty('--my', y + 'px');
+    card.style.setProperty('--shine-opacity', '1');
+  }
+
+  document.addEventListener('pointermove', function(e) {
+    const card = e.target.closest(CARD_SELECTOR);
+    if (!card) return;
+    updateCardPointer(card, e.clientX, e.clientY);
+  }, { passive: true });
+
+  document.addEventListener('pointerout', function(e) {
+    const card = e.target.closest(CARD_SELECTOR);
+    if (!card) return;
+    if (!e.relatedTarget || !card.contains(e.relatedTarget)) {
+      card.style.setProperty('--shine-opacity', '0');
+    }
+  }, { passive: true });
+})();
