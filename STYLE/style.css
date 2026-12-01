@@ -2653,3 +2653,29 @@ h1.hero-single-line-name {
     padding: 8px 11px;
   }
 }
+
+
+/* Custom 'Deserta' Font for SHIVA RRAO */
+@import url('https://db.onlinewebfonts.com/c/00b778b021c866d67c1d51230696dd28?family=Deserta');
+
+h1.hero-single-line-name,
+h1.hero-single-line-name #heroTitle,
+h1.hero-single-line-name #heroTitleAccent,
+.brand-name b[data-config="name"],
+.photo-label b[data-config="name"],
+#footerArtistName {
+  font-family: 'Deserta', var(--display), sans-serif !important;
+  letter-spacing: 2px !important;
+}
+
+h1.hero-single-line-name {
+  font-size: clamp(32px, 4.6vw, 68px) !important;
+  letter-spacing: 2px !important;
+}
+
+@media (max-width: 520px) {
+  h1.hero-single-line-name {
+    font-size: clamp(26px, 8vw, 42px) !important;
+    letter-spacing: 1.5px !important;
+  }
+}
