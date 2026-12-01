@@ -1849,52 +1849,67 @@ footer > small {
   line-height: 1.4 !important;
 }
 
-/* 4. Smaller Client Ratings & Reviews Cards that auto-arrange by feedback size */
+/* 4. Square / Compact Client Ratings & Reviews Cards that auto-size by text & fit more per row */
 #reviews .reviews-layout {
-  grid-template-columns: minmax(270px, 340px) minmax(0, 1fr) !important;
-  gap: 18px !important;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr) !important;
+  gap: 16px !important;
 }
 
 #reviews .reviews-cards-grid {
-  display: block !important;
-  column-count: 3 !important;
-  column-gap: 11px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-start !important;
+  align-content: flex-start !important;
+  gap: 10px !important;
+  column-count: unset !important;
 }
 
 #reviews .review-item-card {
-  display: inline-block !important;
-  width: 100% !important;
-  margin: 0 0 11px 0 !important;
-  padding: 12px 14px !important;
-  border-radius: 14px !important;
-  break-inside: avoid !important;
-  page-break-inside: avoid !important;
+  display: inline-flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  flex: 1 1 175px !important;
+  max-width: 245px !important;
+  min-width: 155px !important;
+  min-height: 145px !important;
   height: auto !important;
-  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 12px 13px !important;
+  border-radius: 10px !important;
+  gap: 8px !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
 }
 
 #reviews .review-item-top {
-  gap: 6px !important;
-  margin-bottom: 6px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 4px !important;
+  margin-bottom: 2px !important;
 }
 
 #reviews .review-item-top h4 {
-  font-size: 12.5px !important;
+  font-size: 12px !important;
+  line-height: 1.25 !important;
 }
 
 #reviews .review-item-top small {
-  font-size: 9.5px !important;
+  font-size: 9px !important;
+  line-height: 1.2 !important;
 }
 
 #reviews .review-stars-badge {
-  font-size: 11px !important;
-  padding: 2px 7px !important;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
   letter-spacing: 1px !important;
+  border-radius: 6px !important;
 }
 
 #reviews .review-item-card p {
-  font-size: 11.5px !important;
-  line-height: 1.48 !important;
+  font-size: 11px !important;
+  line-height: 1.42 !important;
+  margin: 0 !important;
 }
 
 /* 5. Animated Footer Music Emblem Logo above "LIVE MUSIC · BEAUTIFUL MEMORIES..." */
@@ -1938,7 +1953,7 @@ footer > small {
   100% { transform: rotate(6deg) translateY(-1.5px); }
 }
 
-/* Responsive adjustments for compact 9:16 cards, services & masonry reviews */
+/* Responsive adjustments for compact 9:16 cards, services & square reviews grid */
 @media (max-width: 1150px) {
   .cat-standalone-grid,
   #gallery .gallery-grid {
@@ -1948,7 +1963,41 @@ footer > small {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   }
   #reviews .reviews-cards-grid {
-    column-count: 2 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+}
+
+@media (max-width: 820px) {
+  #reviews,
+  #reviews .reviews-layout,
+  #reviews .reviews-list-col,
+  #reviews .reviews-cards-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  #reviews .reviews-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+  #reviews .reviews-cards-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+  #reviews .review-item-card {
+    flex: 1 1 calc(50% - 8px) !important;
+    max-width: calc(50% - 4px) !important;
+    min-width: 135px !important;
+    min-height: 135px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 10px 11px !important;
+    border-radius: 10px !important;
   }
 }
 
@@ -1962,13 +2011,24 @@ footer > small {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 8px !important;
   }
+}
+
+@media (max-width: 480px) {
   #reviews .reviews-cards-grid {
-    column-count: 2 !important;
-    column-gap: 8px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
   }
   #reviews .review-item-card {
-    margin-bottom: 8px !important;
-    padding: 10px 11px !important;
+    flex: 1 1 calc(50% - 8px) !important;
+    max-width: calc(50% - 4px) !important;
+    min-width: 130px !important;
+    min-height: 130px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 10px 10px !important;
+    border-radius: 10px !important;
   }
 }
 
@@ -1976,9 +2036,6 @@ footer > small {
   .cat-standalone-grid,
   #gallery .gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-  #reviews .reviews-cards-grid {
-    column-count: 1 !important;
   }
 }
 
@@ -2259,4 +2316,111 @@ h1.hero-single-line-name #heroTitleAccent,
     0 8px 24px rgba(0, 0, 0, 0.45),
     0 0 18px rgba(56, 189, 248, 0.38),
     0 0 24px rgba(129, 140, 248, 0.26) !important;
+}
+
+
+/* ==========================================================================
+   V15: Profile Photo Bottom-Left Rectangular Badge (SHIVA RRAO + Blinking LIVE)
+   ========================================================================== */
+.photo-label.photo-bottom-left-badge {
+  position: absolute !important;
+  left: 22px !important;
+  bottom: 22px !important;
+  right: auto !important;
+  z-index: 5 !important;
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 5px !important;
+  padding: 11px 16px !important;
+  border-radius: 12px !important;
+  background: rgba(6, 9, 19, 0.86) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(56, 189, 248, 0.55) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 18px rgba(56, 189, 248, 0.25) !important;
+  animation: badgeRectBlink 2.2s ease-in-out infinite !important;
+}
+
+.photo-badge-head {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.photo-label.photo-bottom-left-badge b[data-config="name"] {
+  font-family: 'Fauna Pro Demo', 'Deserta', var(--display), sans-serif !important;
+  font-size: 16px !important;
+  letter-spacing: 1.8px !important;
+  line-height: 1.1 !important;
+  background: linear-gradient(95deg, #ffffff 0%, #bae6fd 55%, #38bdf8 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+.photo-label.photo-bottom-left-badge #photoCaption {
+  display: block !important;
+  font-size: 8.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.8px !important;
+  color: #cbd5e1 !important;
+}
+
+.photo-label.photo-bottom-left-badge .photo-live-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.6px !important;
+  color: #ffffff !important;
+  background: rgba(255, 42, 75, 0.26) !important;
+  border: 1px solid rgba(255, 42, 75, 0.85) !important;
+  padding: 3px 9px !important;
+  border-radius: 6px !important;
+  box-shadow: 0 0 12px rgba(255, 42, 75, 0.55) !important;
+  animation: livePillBlink 1.15s ease-in-out infinite !important;
+}
+
+.photo-live-badge .live-blink-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff2a4b;
+  box-shadow: 0 0 8px #ff2a4b, 0 0 14px #ff2a4b;
+  animation: redLiveBlink 1.15s ease-in-out infinite;
+}
+
+@keyframes badgeRectBlink {
+  0%, 100% {
+    border-color: rgba(56, 189, 248, 0.78);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 22px rgba(56, 189, 248, 0.35);
+  }
+  50% {
+    border-color: rgba(129, 140, 248, 0.32);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 8px rgba(56, 189, 248, 0.12);
+  }
+}
+
+@keyframes livePillBlink {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(255, 42, 75, 0.75);
+  }
+  50% {
+    opacity: 0.38;
+    box-shadow: 0 0 3px rgba(255, 42, 75, 0.2);
+  }
+}
+
+@media (max-width: 820px) {
+  .photo-label.photo-bottom-left-badge {
+    left: 18px !important;
+    bottom: 18px !important;
+    padding: 9px 13px !important;
+  }
+  .photo-label.photo-bottom-left-badge b[data-config="name"] {
+    font-size: 14px !important;
+  }
 }
