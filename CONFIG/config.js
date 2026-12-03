@@ -24,7 +24,7 @@ const SITE_CONFIG = {
     specialties: ['Bollywood & Romantic', 'Acoustic Guitar Unplugged', 'Audience Engagement', 'Live Stage Experience'],
     showCount: '500+',
     showCountLabel: 'LIVE SHOWS',
-    reach: 'Gujarat, PAN India, Worldwide',
+    reach: 'All India & Worldwide',
     reachLabel: 'INDIA & WORLDWIDE',
     showFormats: 'Booking Events',
     showFormatsLabel: 'SOLO / 2 PIECE / 3 PIECE / BAND',
