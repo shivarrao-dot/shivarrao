@@ -171,7 +171,7 @@ const SITE_CONFIG = {
     'Acoustic Guitar Unplugged', 'Bollywood Live Singing', 'Private Parties',
     'Wedding Functions & Receptions', 'Corporate Events', 'Birthday Celebrations',
     'Anniversary Celebrations', 'Family Functions', 'Garba Events',
-    'School & College Functions', 'Orchestra & Special Events', 'Baby Shower', 'Dayro'
+    'School & College Functions', 'Orchestra & Special Events', 'Baby Shower', 'Dayro', 'Other'
   ],
 
   // CUSTOMER 5-STAR RATING & REVIEWS SECTION
