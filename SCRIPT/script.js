@@ -349,7 +349,7 @@ function openGalleryPhotoPreview(title, imgUrl) {
 }
 
 
-// Customer 5-Star Rating & Review System (Rating first -> Unlocks Review form)
+// Customer 5-Star Rating & Review System (Firebase Live Sync across all devices)
 (function initCustomerReviews() {
   const revCfg = cfg.customerReviews || {};
   if (revCfg.heading) {
@@ -361,40 +361,91 @@ function openGalleryPhotoPreview(title, imgUrl) {
   const STORAGE_KEY = 'shiva_rrao_client_reviews_v1';
   const DB_URL = (revCfg.firebaseDbUrl || '').replace(/\/+$/, '');
   const REVIEWS_API = DB_URL && DB_URL.startsWith('https://') ? `${DB_URL}/reviews.json` : '';
-  let liveReviews = [];
+  const defaultReviews = Array.isArray(revCfg.initialReviews) ? revCfg.initialReviews : [];
 
-  async function fetchLiveReviews() {
-    if (!REVIEWS_API) return;
+  let liveReviews = [];
+  let hasLoadedFirebase = false;
+  let lastFetchError = '';
+
+  function normalizeReview(item) {
+    if (!item || typeof item !== 'object') return null;
+    const name = String(item.name || '').trim();
+    const comment = String(item.comment || '').trim();
+    if (!name && !comment) return null;
+    return {
+      name: name || 'Happy Client',
+      eventType: String(item.eventType || 'Live Event').trim(),
+      rating: Math.max(1, Math.min(5, Number(item.rating) || 5)),
+      comment,
+      date: String(item.date || '').slice(0, 10)
+    };
+  }
+
+  function dedupeReviews(list) {
+    const seen = new Set();
+    const out = [];
+    for (const r of list) {
+      const n = normalizeReview(r);
+      if (!n) continue;
+      const key = `${n.name.toLowerCase()}|${n.rating}|${n.comment.toLowerCase()}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(n);
+    }
+    return out;
+  }
+
+  function loadLocalCache() {
     try {
-      const res = await fetch(REVIEWS_API, { cache: 'no-store' });
-      const data = await res.json();
-      if (data && typeof data === 'object') {
-        liveReviews = Object.values(data).filter(Boolean).reverse();
-        renderReviews();
-      }
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(saved) ? saved : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveLocalCache(item) {
+    try {
+      const arr = loadLocalCache();
+      arr.unshift(item);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 50)));
     } catch (e) {}
   }
 
   function loadReviews() {
-    if (REVIEWS_API && liveReviews.length) {
-      return [...liveReviews, ...defaultReviews];
+    if (REVIEWS_API && hasLoadedFirebase) {
+      return dedupeReviews([...liveReviews, ...defaultReviews]);
     }
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      if (Array.isArray(saved) && saved.length) {
-        return [...saved, ...defaultReviews];
-      }
-    } catch (e) {}
-    return [...defaultReviews];
+    const local = loadLocalCache();
+    return dedupeReviews([...local, ...defaultReviews]);
   }
 
-  function saveUserReview(item) {
+  async function fetchLiveReviews() {
+    if (!REVIEWS_API) return;
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      const arr = Array.isArray(saved) ? saved : [];
-      arr.unshift(item);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
-    } catch (e) {}
+      const res = await fetch(`${REVIEWS_API}?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) {
+        lastFetchError = `HTTP ${res.status}`;
+        renderReviews();
+        return;
+      }
+      const data = await res.json();
+      lastFetchError = '';
+      hasLoadedFirebase = true;
+      if (data && typeof data === 'object') {
+        const entries = Object.entries(data)
+          .map(([id, val]) => ({ ...(val || {}), _id: id }))
+          .filter(v => v && (v.name || v.comment));
+        entries.sort((a, b) => String(b._id).localeCompare(String(a._id)));
+        liveReviews = entries;
+      } else {
+        liveReviews = [];
+      }
+      renderReviews();
+    } catch (e) {
+      lastFetchError = 'Sync error';
+      renderReviews();
+    }
   }
 
   const listEl = document.getElementById('reviewsList');
@@ -408,7 +459,10 @@ function openGalleryPhotoPreview(title, imgUrl) {
       avgEl.textContent = avg.toFixed(1);
     }
     if (countEl) {
-      countEl.textContent = `${items.length} Verified Client Review${items.length === 1 ? '' : 's'}`;
+      const syncTag = REVIEWS_API
+        ? (hasLoadedFirebase ? ' · Live Firebase' : (lastFetchError ? ` · ${lastFetchError}` : ' · Syncing...'))
+        : '';
+      countEl.textContent = `${items.length} Verified Client Review${items.length === 1 ? '' : 's'}${syncTag}`;
     }
     if (!listEl) return;
     listEl.innerHTML = items.map(r => {
@@ -431,8 +485,12 @@ function openGalleryPhotoPreview(title, imgUrl) {
 
   renderReviews();
   fetchLiveReviews();
-  document.addEventListener('DOMContentLoaded', () => { renderReviews(); fetchLiveReviews(); });
-  window.addEventListener('load', renderReviews);
+  if (REVIEWS_API) {
+    setInterval(fetchLiveReviews, 15000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) fetchLiveReviews();
+    });
+  }
 
   const starPicker = document.getElementById('starPicker');
   const starBtns = starPicker ? Array.from(starPicker.querySelectorAll('.star-btn')) : [];
@@ -483,7 +541,7 @@ function openGalleryPhotoPreview(title, imgUrl) {
   });
 
   if (reviewForm) {
-    reviewForm.addEventListener('submit', e => {
+    reviewForm.addEventListener('submit', async e => {
       e.preventDefault();
       if (!selectedRating) {
         if (statusText) statusText.textContent = '⚠ Please select 1 to 5 stars first!';
@@ -501,14 +559,26 @@ function openGalleryPhotoPreview(title, imgUrl) {
         comment: commentTxt,
         date: new Date().toISOString().slice(0, 10)
       };
-      saveUserReview(newEntry);
+
+      saveLocalCache(newEntry);
+      if (!hasLoadedFirebase) {
+        liveReviews = [newEntry, ...liveReviews];
+      }
       renderReviews();
+
+      let savedToCloud = false;
       if (REVIEWS_API) {
-        fetch(REVIEWS_API, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(newEntry)
-        }).then(() => fetchLiveReviews()).catch(() => {});
+        try {
+          const r = await fetch(REVIEWS_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newEntry)
+          });
+          if (r.ok) {
+            savedToCloud = true;
+            await fetchLiveReviews();
+          }
+        } catch (err) {}
       }
 
       reviewForm.reset();
@@ -521,12 +591,13 @@ function openGalleryPhotoPreview(title, imgUrl) {
       });
       if (statusText) {
         statusText.classList.remove('unlocked');
-        statusText.textContent = '✅ Thank you! Your rating & review has been added. Select stars again to add another.';
+        statusText.textContent = savedToCloud
+          ? '✅ Thank you! Your review is live on Firebase for all devices.'
+          : '✅ Thank you! Review saved locally (check Firebase Database Rules if not live).';
       }
     });
   }
 })();
-
 
 // Interactive Mouse-Tracking Border Shine across all cards
 (function initCardCursorShine() {
