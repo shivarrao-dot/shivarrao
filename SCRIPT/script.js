@@ -359,9 +359,26 @@ function openGalleryPhotoPreview(title, imgUrl) {
   if (revCfg.subtitle) setText('reviewsSubtitle', revCfg.subtitle);
 
   const STORAGE_KEY = 'shiva_rrao_client_reviews_v1';
-  const defaultReviews = Array.isArray(revCfg.initialReviews) ? revCfg.initialReviews : [];
+  const DB_URL = (revCfg.firebaseDbUrl || '').replace(/\/+$/, '');
+  const REVIEWS_API = DB_URL && DB_URL.startsWith('https://') ? `${DB_URL}/reviews.json` : '';
+  let liveReviews = [];
+
+  async function fetchLiveReviews() {
+    if (!REVIEWS_API) return;
+    try {
+      const res = await fetch(REVIEWS_API, { cache: 'no-store' });
+      const data = await res.json();
+      if (data && typeof data === 'object') {
+        liveReviews = Object.values(data).filter(Boolean).reverse();
+        renderReviews();
+      }
+    } catch (e) {}
+  }
 
   function loadReviews() {
+    if (REVIEWS_API && liveReviews.length) {
+      return [...liveReviews, ...defaultReviews];
+    }
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
       if (Array.isArray(saved) && saved.length) {
@@ -413,7 +430,8 @@ function openGalleryPhotoPreview(title, imgUrl) {
   }
 
   renderReviews();
-  document.addEventListener('DOMContentLoaded', renderReviews);
+  fetchLiveReviews();
+  document.addEventListener('DOMContentLoaded', () => { renderReviews(); fetchLiveReviews(); });
   window.addEventListener('load', renderReviews);
 
   const starPicker = document.getElementById('starPicker');
@@ -485,6 +503,13 @@ function openGalleryPhotoPreview(title, imgUrl) {
       };
       saveUserReview(newEntry);
       renderReviews();
+      if (REVIEWS_API) {
+        fetch(REVIEWS_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newEntry)
+        }).then(() => fetchLiveReviews()).catch(() => {});
+      }
 
       reviewForm.reset();
       selectedRating = 0;

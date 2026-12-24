@@ -178,6 +178,7 @@ const SITE_CONFIG = {
   customerReviews: {
     heading: 'Client Ratings & Reviews',
     subtitle: 'Select a star rating first (1 to 5 stars), then share your experience.',
+    firebaseDbUrl: 'https://shiva-rrao-live-artist-reviews-default-rtdb.firebaseio.com',
     initialReviews: [
       {
         name: 'Rahul Patel',
