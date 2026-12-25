@@ -56,7 +56,11 @@ const SITE_CONFIG = {
       videos: [
         // Add unlimited videos for PRIVATE EVENTS here:
         { title: 'Private Event Video 1', url: 'ASSETS/VIDEOS/PRIVATE_EVENTS/PRIVATE.mp4' },
-        { title: 'Private Event Video 1', url: 'ASSETS/VIDEOS/PRIVATE_EVENTS/BIRTHDAY PARTY.mp4' }
+        { title: 'Private Event Video 1', url: 'ASSETS/VIDEOS/PRIVATE_EVENTS/BIRTHDAY PARTY.mp4' },
+        { title: 'Private Event Video 1', url: 'ASSETS/VIDEOS/PRIVATE_EVENTS/PRIVATE PARTY.mp4' },
+        { title: 'Private Event Video 1', url: 'ASSETS/VIDEOS/PRIVATE_EVENTS/PRIAVATE PARTY1.mp4' },
+        { title: 'Private Event Video 1', url: 'ASSETS/VIDEOS/PRIVATE_EVENTS/PRIVATE PARTYY.mp4' },
+        { title: 'Private Event Video 1', url: 'ASSETS/VIDEOS/PRIVATE_EVENTS/PRAIVATE PRARTTY.mp4' }
       ]
     },
     {
